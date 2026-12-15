@@ -182,7 +182,7 @@ function addOpts(box,list,type,name,arr){
 }
 
 let n=0;const secs=[];
-const eligible=q=>q.o.includes('Autre')&&!q.dyn;
+const eligible=q=>Array.isArray(q.o)&&q.o.includes('Autre')&&!q.dyn;
 async function loadChoices(){
  const data=await choicesRequest('?select=question_id,label&status=eq.approved&order=id.asc');
  for(const q of S.flatMap(s=>s.q).filter(eligible)){
